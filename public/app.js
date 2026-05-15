@@ -43,6 +43,10 @@ form.addEventListener("submit", async (event) => {
   renderPending();
 
   try {
+    if (isMixedContentApi()) {
+      throw new Error("MIXED CONTENT: GitHub Pages uses HTTPS, but API is HTTP");
+    }
+
     const response = await fetch(`${apiBaseUrl}/api/ask`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -102,6 +106,10 @@ function renderDecision(packet) {
   if (packet.verdict === "YES") burst(420, 0.08);
   if (packet.verdict === "NO") burst(88, 0.12);
   if (packet.verdict === "UNKNOWN") burst(160, 0.08);
+}
+
+function isMixedContentApi() {
+  return window.location.protocol === "https:" && apiBaseUrl.startsWith("http:");
 }
 
 function addHistory(question, packet) {
