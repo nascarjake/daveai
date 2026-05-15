@@ -1,0 +1,5 @@
+.env
+.sample_env
+start-hal.command
+node_modules
+.DS_Store

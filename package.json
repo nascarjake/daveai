@@ -1,0 +1,14 @@
+{
+  "name": "hal-2000",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch server.js",
+    "start": "bun server.js",
+    "build": "bun build ./server.js --target=bun --outdir=/private/tmp/hal-2000-build"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

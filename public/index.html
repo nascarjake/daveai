@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HAL 2000</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="console-shell">
+      <section class="viewport" aria-label="HAL 2000 console">
+        <div class="monitor-top">
+          <div>
+            <p class="kicker">HEURISTIC ALGORITHMIC LOGIC</p>
+            <h1>HAL 2000</h1>
+          </div>
+          <div class="status-stack" aria-live="polite">
+            <span id="providerLabel">AUTO</span>
+            <span id="clock">00:00:00</span>
+          </div>
+        </div>
+
+        <div class="machine">
+          <div class="lens-frame" aria-hidden="true">
+            <div class="lens-bezel">
+              <div class="lens-core">
+                <div class="iris"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="readout" aria-live="polite">
+            <p class="system-line">READY FOR CATEGORIZATION</p>
+            <p id="verdict" class="verdict">ASK</p>
+            <p id="signal" class="signal">TYPE A QUESTION. RECEIVE JUDGMENT.</p>
+            <div class="meter" aria-label="confidence">
+              <span id="confidenceBar"></span>
+            </div>
+            <dl class="telemetry">
+              <div>
+                <dt>CLASS</dt>
+                <dd id="category">pending</dd>
+              </div>
+              <div>
+                <dt>CERTAINTY</dt>
+                <dd id="confidence">0%</dd>
+              </div>
+              <div>
+                <dt>MODEL</dt>
+                <dd id="model">silent</dd>
+              </div>
+            </dl>
+            <p id="omen" class="omen"></p>
+          </div>
+        </div>
+
+        <form id="askForm" class="prompt-line">
+          <label for="question">QUERY</label>
+          <input id="question" name="question" autocomplete="off" maxlength="1200" placeholder="Should I open the pod bay doors?">
+          <button type="submit">ENTER</button>
+        </form>
+
+        <div class="controls">
+          <label>
+            <span>PROVIDER</span>
+            <select id="provider">
+              <option value="auto">AUTO</option>
+              <option value="openai">OPENAI</option>
+              <option value="anthropic">ANTHROPIC</option>
+              <option value="google">GOOGLE</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input id="voiceToggle" type="checkbox" checked>
+            <span>VOICE</span>
+          </label>
+          <label class="toggle">
+            <input id="soundToggle" type="checkbox" checked>
+            <span>KEYS</span>
+          </label>
+        </div>
+
+        <ol id="history" class="history" aria-label="recent decisions"></ol>
+      </section>
+    </main>
+    <script src="/config.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
